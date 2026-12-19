@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template only. Replace every __PLACEHOLDER__ before manual use. -->
+<!-- WinSW is an external wrapper not bundled with this package. -->
+<!-- Step 149 does not install, register or start this service. -->
+<service>
+  <id>FishHubSupervisor149</id>
+  <name>FishHub Supervisor 149 (template)</name>
+  <description>FishHub #40 standalone host foreground supervisor (Step 149 template only)</description>
+  <executable>__PYTHON_EXE__</executable>
+  <arguments>-X utf8 -B "__FISHHUB_DIR__\fishhub138.py" supervise --data-dir "__DATA_DIR__" --max-restarts 5 --backoff-seconds 1 --max-backoff-seconds 30 --health-interval 5 --health-timeout 2 --stop-timeout 15 --log-max-bytes 524288 --log-backups 3</arguments>
+  <workingdirectory>__FISHHUB_DIR__</workingdirectory>
+  <startmode>Automatic</startmode>
+  <stoptimeout>20 sec</stoptimeout>
+  <onfailure action="restart" delay="30 sec"/>
+  <resetfailure>1 hour</resetfailure>
+  <logpath>__DATA_DIR__\service-logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>512</sizeThreshold>
+    <keepFiles>3</keepFiles>
+  </log>
+</service>
